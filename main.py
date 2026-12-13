@@ -10,4 +10,7 @@ validation_dataset = load_set("validation")
 test_dataset = load_set("test")
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-print("Device:", device)
+
+print(train_dataset)
+print(train_dataset.features)
+print(train_dataset[0])
