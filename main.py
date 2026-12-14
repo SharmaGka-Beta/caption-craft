@@ -1,6 +1,7 @@
 from dataset import load_set
 from embeddings import make_tokenizer
 from preprocessing import make_image_transformer, collate
+from resnet import build_resnet
 from functools import partial
 from torch.utils.data import DataLoader
 import torch
@@ -26,3 +27,6 @@ train_loader = DataLoader(train_dataset, batch_size=4, shuffle = True, num_worke
 validation_loader = DataLoader(validation_dataset, batch_size=4, shuffle = False, num_workers=2, pin_memory=True, collate_fn=collate_fn)
 test_loader = DataLoader(test_dataset, batch_size=4, shuffle = False, num_workers=2, pin_memory=True, collate_fn=collate_fn)
 
+P = {}
+
+blocks = build_resnet(P, device)

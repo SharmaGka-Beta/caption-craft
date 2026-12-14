@@ -64,3 +64,14 @@ def resnet_forward(P, blocks, x):
         x = F.relu(out + identity)
 
     return x
+
+
+def visual_forward(P, blocks, x):
+
+    x = resnet_forward(P, blocks, x)
+
+    x = F.adaptive_avg_pool2d(x, (14, 14))
+    x = x.flatten(2).transpose(1, 2)
+    x = P["visual_projection"](x)
+
+    return x
