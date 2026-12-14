@@ -47,3 +47,20 @@ def build_resnet(P, device):
 
     return blocks
 
+def resnet_forward(P, blocks, x):
+
+    x = F.relu(P["stem.bn"](P["stem"](x)))
+
+    for name, i, o, s in blocks:
+
+        identity = x
+
+        out = F.relu(P[name + ".bn1"](P[name + ".c1"](x)))
+        out = P[name + ".bn2"](P[name + ".c2"](out))
+
+        if s != 1 or i != o:
+            identity = P[name + ".scbn"](P[name + ".sc"](identity))
+
+        x = F.relu(out + identity)
+
+    return x
