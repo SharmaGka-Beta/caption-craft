@@ -1,6 +1,5 @@
 from datasets import load_dataset, load_from_disk
 from huggingface_hub import HfApi, hf_hub_download
-from torchvision import transforms
 import os
 import random
 from constants import SEED
@@ -36,27 +35,5 @@ def load_set(split, fraction = 0.25):
     return load_from_disk(dataset_path)
 
 
-IMAGE_TRANSFORM = transforms.Compose([transforms.Resize((224, 224)), 
-                                         transforms.ToTensor(), 
-                                         transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])])
-
-def image_to_tensor(image):
-    return IMAGE_TRANSFORM(image)
-
-def make_list(dataset):
-
-    images = []
-    captions = []
-
-    sz = len(dataset)
-
-    for i in range(0, sz, 5):
-
-        images.append(image_to_tensor(dataset[i]['image']))
-
-        captions.append([])
-
-        for j in range(5):
-            captions.append()
 
 

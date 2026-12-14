@@ -1,5 +1,6 @@
-from dataset import load_set, image_to_tensor
+from dataset import load_set
 from embeddings import make_tokenizer
+from preprocessing import make_image_transformer, collate
 import torch
 import random
 from constants import SEED
@@ -14,6 +15,5 @@ test_dataset = load_set("test")
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-print(train_dataset.features)
-
-print(train_dataset[0])
+caption_tokenizer = make_tokenizer(train_dataset)
+image_transformer = make_image_transformer(train_dataset)

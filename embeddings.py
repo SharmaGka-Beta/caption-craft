@@ -1,8 +1,7 @@
 import sentencepiece as spm
 import io
 import os
-
-PAD_ID, UNK_ID, BOS_ID, EOS_ID = 0, 1, 2, 3
+from constants import PAD_ID, UNK_ID, BOS_ID, EOS_ID
 
 def make_tokenizer(dataset, vocab = 10000):
 
