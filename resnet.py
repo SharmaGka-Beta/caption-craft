@@ -45,6 +45,7 @@ def build_resnet(P, device):
             add_conv(name + ".sc", i, o, 1, P, device, stride=s)
             add_bn(name + ".scbn", o, P, device)
 
+    P["visual_projection"] = torch.nn.Linear(64, 256).to(device)
     return blocks
 
 def resnet_forward(P, blocks, x):

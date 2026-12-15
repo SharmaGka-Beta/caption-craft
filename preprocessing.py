@@ -6,6 +6,7 @@ from torchvision import transforms
 def make_image_transformer(dataset, fraction = 0.25):
 
     transform = transforms.Compose([
+        transforms.Lambda(lambda img: img.convert("RGB")),
         transforms.Resize((224, 224)),
         transforms.ToTensor()
     ])
