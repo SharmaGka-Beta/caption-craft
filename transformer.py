@@ -81,18 +81,23 @@ def build_decoder_layer(P, type, device, d_model=256, d_ff=1024):
     P[f"{type}_norm2"] = nn.LayerNorm(d_model).to(device)
     P[f"{type}_norm3"] = nn.LayerNorm(d_model).to(device)
 
+    P[f"{type}_dropout"] = nn.Dropout(0.1).to(device)
+
 def decoder_single_forward(x, P, type, visual_features, causal_mask):
 
+    dropout = P[f"{type}_dropout"]
+
     attention_output, _ = multi_head_attention(P, x, x, x, f"{type}_self_attention", mask=causal_mask)
-    x = P[f"{type}_norm1"](x + attention_output)
+    x = P[f"{type}_norm1"](x + dropout(attention_output))
 
     attention_output, _ = multi_head_attention(P, x, visual_features, visual_features, f"{type}_cross_attention")
-    x = P[f"{type}_norm2"](x + attention_output)
+    x = P[f"{type}_norm2"](x + dropout(attention_output))
 
     ff = P[f"{type}_linear1"](x)
     ff = F.relu(ff)
+    ff = dropout(ff)
     ff = P[f"{type}_linear2"](ff)
-    x = P[f"{type}_norm3"](x + ff)
+    x = P[f"{type}_norm3"](x + dropout(ff))
 
     return x
 
