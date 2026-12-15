@@ -68,3 +68,15 @@ def feed_forward(x, P):
     x = P["ffn.linear2"](x)
 
     return x
+
+def build_decoder_layer(P, type, device, d_model=256, d_ff=1024):
+
+    build_attention(P, f"{type}_self_attention", device, d_model=d_model)
+    build_attention(P, f"{type}_cross_attention", device, d_model=d_model)
+
+    P[f"{type}_linear1"] = nn.Linear(d_model, d_ff).to(device)
+    P[f"{type}_linear2"] = nn.Linear(d_ff, d_model).to(device)
+
+    P[f"{type}_norm1"] = nn.LayerNorm(d_model).to(device)
+    P[f"{type}_norm2"] = nn.LayerNorm(d_model).to(device)
+    P[f"{type}_norm3"] = nn.LayerNorm(d_model).to(device)
