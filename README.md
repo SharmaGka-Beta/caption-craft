@@ -79,8 +79,6 @@ python main.py
 ```
 
 
-The evaluation script loads the best saved checkpoint and reports test loss and token-level accuracy.
-
 ## Future Improvements
 
 - Implement dropout and additional regularization.
