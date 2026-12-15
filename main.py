@@ -5,12 +5,13 @@ from preprocessing import make_image_transformer, collate, max_positions
 from transformer import build_decoder_layer, causal_mask, output_projections, decoder_forward
 from resnet import build_resnet
 from train import run_epoch
-from constants import epochs, learning_rate
+from constants import epochs, learning_rate, batch_size
 from functools import partial
 from torch.utils.data import DataLoader
 import torch
 import random
 import os
+import time
 from constants import SEED
 
 random.seed(SEED)
@@ -30,9 +31,9 @@ max_pos = max_positions(concatenate_datasets([train_dataset,validation_dataset,t
 
 collate_fn = partial(collate, tokenizer = caption_tokenizer, image_transformer = image_transformer)
 
-train_loader = DataLoader(train_dataset, batch_size=4, shuffle = True, num_workers=2, pin_memory=True, collate_fn=collate_fn)
-validation_loader = DataLoader(validation_dataset, batch_size=4, shuffle = False, num_workers=2, pin_memory=True, collate_fn=collate_fn)
-test_loader = DataLoader(test_dataset, batch_size=4, shuffle = False, num_workers=2, pin_memory=True, collate_fn=collate_fn)
+train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle = True, num_workers=2, pin_memory=True, collate_fn=collate_fn)
+validation_loader = DataLoader(validation_dataset, batch_size=batch_size, shuffle = False, num_workers=2, pin_memory=True, collate_fn=collate_fn)
+test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle = False, num_workers=2, pin_memory=True, collate_fn=collate_fn)
 
 P = {}
 
@@ -55,12 +56,24 @@ checkpoint_path = "./checkpoints/best_model.pt"
 
 os.makedirs("./checkpoints", exist_ok=True)
 
+def fmt_time(seconds):
+    h, rem = divmod(int(seconds), 3600)
+    m, s = divmod(rem, 60)
+    return f"{h}h {m}m {s}s"
+
+training_start = time.perf_counter()
+
 for i in range(epochs):
+
+    epoch_start = time.perf_counter()
 
     train_loss = run_epoch(train_loader, P, blocks, optimizer, positional_encoding_table, device)
     val_loss = run_epoch(validation_loader, P, blocks, optimizer, positional_encoding_table, device, training=False)
 
-    print(f"Epoch {i+1}/{epochs} | "f"Train Loss: {train_loss:.4f} | "f"Val Loss: {val_loss:.4f}")
+    epoch_time = time.perf_counter() - epoch_start
+    total_time = time.perf_counter() - training_start
+
+    print(f"Epoch {i+1}/{epochs} | "f"Train Loss: {train_loss:.4f} | "f"Val Loss: {val_loss:.4f} | Epoch Time: {fmt_time(epoch_time)} | Total Time: {fmt_time(total_time)}")
 
     if(val_loss < best_val_loss):
 
