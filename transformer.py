@@ -11,7 +11,7 @@ def scaled_attention(Q, K, V, mask = None):
     scores = scores / math.sqrt(d_k)
 
     if mask is not None:
-        scores = scores.fill(mask == 0, float("-inf"))
+        scores = scores.masked_fill(mask == 0, float("-inf"))
 
     attention_weights = F.softmax(scores, dim = -1)
 
@@ -58,14 +58,14 @@ def causal_mask(sequence_len, device):
 
 def build_feed_forward(P, device, d_model = 256, d_ff = 1024):
 
-    P["ffn.linear1"] = nn.Linear(d_model, d_ff).to(device)
-    P["ffn.linear2"] = nn.Linear(d_ff, d_model).to(device)
+    P["ffn_linear1"] = nn.Linear(d_model, d_ff).to(device)
+    P["ffn_linear2"] = nn.Linear(d_ff, d_model).to(device)
 
 def feed_forward(x, P):
 
-    x = P["ffn.linear1"](x)
+    x = P["ffn_linear1"](x)
     x = F.relu(x)
-    x = P["ffn.linear2"](x)
+    x = P["ffn_linear2"](x)
 
     return x
 
@@ -83,16 +83,16 @@ def build_decoder_layer(P, type, device, d_model=256, d_ff=1024):
 
 def decoder_single_forward(x, P, type, visual_features, causal_mask):
 
-    attention_output, _ = multi_head_attention(x, x, x, P,f"{type}.self_attention",mask=causal_mask)
-    x = P[f"{type}.norm1"](x + attention_output)
+    attention_output, _ = multi_head_attention(P, x, x, x, f"{type}_self_attention", mask=causal_mask)
+    x = P[f"{type}_norm1"](x + attention_output)
 
-    attention_output, _ = multi_head_attention(x, visual_features, visual_features, P, f"{type}.cross_attention")
-    x = P[f"{type}.norm2"](x + attention_output)
+    attention_output, _ = multi_head_attention(P, x, visual_features, visual_features, f"{type}_cross_attention")
+    x = P[f"{type}_norm2"](x + attention_output)
 
-    ff = P[f"{type}.linear1"](x)
+    ff = P[f"{type}_linear1"](x)
     ff = F.relu(ff)
-    ff = P[f"{type}.linear2"](ff)
-    x = P[f"{type}.norm3"](x + ff)
+    ff = P[f"{type}_linear2"](ff)
+    x = P[f"{type}_norm3"](x + ff)
 
     return x
 
@@ -109,4 +109,4 @@ def output_projections(P, device, d_model = 256, vocab_size = 10000):
     P["output_projections"] = nn.Linear(d_model, vocab_size).to(device)
 
 def project_output(x, P):
-    return P["output_projection"](x)
+    return P["output_projections"](x)

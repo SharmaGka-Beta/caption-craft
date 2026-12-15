@@ -78,3 +78,17 @@ def collate(batch, tokenizer, image_transformer):
 
     return images, captions
 
+def max_positions(dataset, tokenizer, fraction = 0.25):
+
+    position_dir = "./data"
+    position_path = f"{position_dir}/max{int(fraction*100)}%"
+
+    os.makedirs(position_dir, exist_ok=True)
+
+    if(not os.path.exists(position_path)):
+        max_positions = max(len(tokenizer.encode(row["caption"], out_type=int)) + 2 for row in dataset)
+
+        torch.save({"max_positions": max_positions}, position_path)
+
+    loaded = torch.load(position_path, map_location="cpu")
+    return loaded["max_positions"]
