@@ -1,0 +1,93 @@
+# Image Caption Generator
+
+An image captioning project built using **PyTorch**, combining a ResNet-based visual encoder from scratch for image recognition and a custom decoder only transformer to generate natural-language descriptions of images.
+
+## Overview
+
+The model takes an image as input, extracts visual features using a ResNet encoder, and uses a Transformer decoder to generate a sequence of words describing the image.
+
+The project is implemented from scratch and is trained on part of the COCO Dataset.
+
+## Architecture
+
+- **Visual Encoder:** Custom ResNet Architecture(based on ResNet20)
+- **Feature Processing:** Adaptive average pooling and linear projection
+- **Text Embeddings:** SentencePiece BPE tokenizer with positional encodings
+- **Decoder:** Custom Transformer decoder with multi-head self-attention, cross-attention, and feed-forward layers
+- **Output:** Linear projection to vocabulary logits
+
+## Dataset
+
+Trained and evaluated using the MS COCO captions dataset.
+
+Each image has multiple human-written reference captions.
+
+## Current Results
+
+| Metric | Result |
+|---|---:|
+| Test Loss | 2.7871 |
+| Token Accuracy | 45.02% |
+| Best Validation Loss | 2.7842 |
+
+*Results from the current baseline model.*
+
+## Technologies Used
+
+- Python
+- PyTorch
+- Hugging Face Datasets
+- SentencePiece
+- NumPy
+- Pillow
+
+## Project Structure
+
+```text
+ImageCaptioner/
+├── checkpoints/
+├── data/
+├── tokenizers/
+├── dataset.py
+├── preprocessing.py
+├── resnet.py
+├── embeddings.py
+├── transformer.py
+├── train.py
+├── test.py
+├── main.py
+└── README.md
+```
+
+## Running the Project
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/SharmaGka-Beta/caption-craft
+cd ImageCaptioner
+```
+
+### 2. Install dependencies
+
+```bash
+pip install requirements.txt
+```
+
+### 3. Train the model
+
+```bash
+python main.py
+```
+
+
+The evaluation script loads the best saved checkpoint and reports test loss and token-level accuracy.
+
+## Future Improvements
+
+- Implement dropout and additional regularization.
+- Experiment with data augmentation.
+- Implement BLEU and CIDEr evaluation metrics.
+- Improve caption generation through inference and decoding strategies.
+- Compare model performance across different architectures.
+
