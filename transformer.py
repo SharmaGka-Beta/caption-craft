@@ -56,19 +56,6 @@ def causal_mask(sequence_len, device):
     return mask == 1
 
 
-def build_feed_forward(P, device, d_model = 256, d_ff = 1024):
-
-    P["ffn_linear1"] = nn.Linear(d_model, d_ff).to(device)
-    P["ffn_linear2"] = nn.Linear(d_ff, d_model).to(device)
-
-def feed_forward(x, P):
-
-    x = P["ffn_linear1"](x)
-    x = F.relu(x)
-    x = P["ffn_linear2"](x)
-
-    return x
-
 def build_decoder_layer(P, type, device, d_model=256, d_ff=1024):
 
     build_attention(P, f"{type}_self_attention", device, d_model=d_model)
