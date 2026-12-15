@@ -18,3 +18,39 @@ def scaled_attention(Q, K, V, mask = None):
     output = torch.matmul(attention_weights, V)
 
     return output, attention_weights
+
+def build_attention(P, type, d_model = 256):
+
+    P[f"{type}_WQ"] = nn.Linear(d_model, d_model)
+    P[f"{type}_WK"] = nn.Linear(d_model, d_model)
+    P[f"{type}_WV"] = nn.Linear(d_model, d_model)
+    P[f"{type}_WO"] = nn.Linear(d_model, d_model)
+
+def multi_head_attention(P, Q, K, V, type, heads = 4, mask = None):
+
+    batch_size = Q.size(0)
+    seq_len = Q.size(1)
+    d_model = Q.size(-1)
+    d_k = d_model // heads
+
+    Q = P[f"{type}_WQ"](Q)
+    K = P[f"{type}_WK"](K)
+    V = P[f"{type}_WV"](V)
+
+    Q = Q.view(batch_size, -1, heads, d_k).transpose(1, 2)
+    K = K.view(batch_size, -1, heads, d_k).transpose(1, 2)
+    V = V.view(batch_size, -1, heads, d_k).transpose(1, 2)
+
+    output, weights = scaled_attention(Q, K, V, mask)
+
+    output = output.transpose(1, 2).contiguous()
+    output = output.view(batch_size, seq_len, d_model)
+
+    output = P[f"{type}_WO"](output)
+
+    return output, weights
+
+def causal_mask(sequence_len, device):
+
+    mask = torch.tril(torch.ones(sequence_len, sequence_len, device=device))
+    return mask == 1
