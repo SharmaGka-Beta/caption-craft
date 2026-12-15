@@ -19,12 +19,12 @@ def scaled_attention(Q, K, V, mask = None):
 
     return output, attention_weights
 
-def build_attention(P, type, d_model = 256):
+def build_attention(P, type, device, d_model = 256):
 
-    P[f"{type}_WQ"] = nn.Linear(d_model, d_model)
-    P[f"{type}_WK"] = nn.Linear(d_model, d_model)
-    P[f"{type}_WV"] = nn.Linear(d_model, d_model)
-    P[f"{type}_WO"] = nn.Linear(d_model, d_model)
+    P[f"{type}_WQ"] = nn.Linear(d_model, d_model).to(device)
+    P[f"{type}_WK"] = nn.Linear(d_model, d_model).to(device)
+    P[f"{type}_WV"] = nn.Linear(d_model, d_model).to(device)
+    P[f"{type}_WO"] = nn.Linear(d_model, d_model).to(device)
 
 def multi_head_attention(P, Q, K, V, type, heads = 4, mask = None):
 
