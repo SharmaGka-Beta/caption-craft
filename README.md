@@ -80,6 +80,10 @@ python main.py
 
 The training was done on a Kaggle GPU due to a lack of compute but the architecture was the same.
 
+## Observations
+
+1. Without any regularization and dropout techniques, the model's validation loss reduced upto epoch 6. After this it started increasing steadily while the training loss kept reducing indicating overfitting.
+
 ## Future Improvements
 
 - Implement dropout and additional regularization.
