@@ -1,7 +1,7 @@
 from dataset import load_set
 from embeddings import make_tokenizer, make_position_table, build_embeddings
 from preprocessing import make_image_transformer, collate
-from transformer import build_attention, causal_mask
+from transformer import build_attention, causal_mask, build_feed_forward
 from resnet import build_resnet
 from functools import partial
 from torch.utils.data import DataLoader
@@ -39,6 +39,8 @@ positional_encoding_table = make_position_table(max_positions, 256).to(device)
 build_embeddings(P, device, caption_tokenizer.get_piece_size())
 build_attention(P, "self_attention", device)
 build_attention(P, "cross_attention", device)
+
+build_feed_forward(P, d_model=256, d_ff=1024, device=device)
 
 
 

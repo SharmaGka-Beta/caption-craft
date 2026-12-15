@@ -54,3 +54,17 @@ def causal_mask(sequence_len, device):
 
     mask = torch.tril(torch.ones(sequence_len, sequence_len, device=device))
     return mask == 1
+
+
+def build_feed_forward(P, device, d_model = 256, d_ff = 1024):
+
+    P["ffn.linear1"] = nn.Linear(d_model, d_ff).to(device)
+    P["ffn.linear2"] = nn.Linear(d_ff, d_model).to(device)
+
+def feed_forward(x, P):
+
+    x = P["ffn.linear1"](x)
+    x = F.relu(x)
+    x = P["ffn.linear2"](x)
+
+    return x
