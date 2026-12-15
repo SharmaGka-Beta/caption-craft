@@ -80,3 +80,33 @@ def build_decoder_layer(P, type, device, d_model=256, d_ff=1024):
     P[f"{type}_norm1"] = nn.LayerNorm(d_model).to(device)
     P[f"{type}_norm2"] = nn.LayerNorm(d_model).to(device)
     P[f"{type}_norm3"] = nn.LayerNorm(d_model).to(device)
+
+def decoder_single_forward(x, P, type, visual_features, causal_mask):
+
+    attention_output, _ = multi_head_attention(x, x, x, P,f"{type}.self_attention",mask=causal_mask)
+    x = P[f"{type}.norm1"](x + attention_output)
+
+    attention_output, _ = multi_head_attention(x, visual_features, visual_features, P, f"{type}.cross_attention")
+    x = P[f"{type}.norm2"](x + attention_output)
+
+    ff = P[f"{type}.linear1"](x)
+    ff = F.relu(ff)
+    ff = P[f"{type}.linear2"](ff)
+    x = P[f"{type}.norm3"](x + ff)
+
+    return x
+
+def decoder_forward(x, P, visual_features, num_layers = 2, mask = None):
+
+    for i in range(num_layers):
+
+        type = f"decoder{i+1}"
+        x = decoder_single_forward(x, P, type, visual_features, mask)
+
+    return x
+
+def output_projections(P, device, d_model = 256, vocab_size = 10000):
+    P["output_projections"] = nn.Linear(d_model, vocab_size).to(device)
+
+def project_output(x, P):
+    return P["output_projection"](x)

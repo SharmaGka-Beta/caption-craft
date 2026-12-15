@@ -1,7 +1,7 @@
 from dataset import load_set
 from embeddings import make_tokenizer, make_position_table, build_embeddings
 from preprocessing import make_image_transformer, collate
-from transformer import build_decoder_layer, causal_mask, build_feed_forward
+from transformer import build_decoder_layer, causal_mask, build_feed_forward, output_projections
 from resnet import build_resnet
 from functools import partial
 from torch.utils.data import DataLoader
@@ -42,6 +42,8 @@ build_decoder_layer(P, "decoder1", device)
 build_decoder_layer(P, "decoder2", device)
 
 build_feed_forward(P, d_model=256, d_ff=1024, device=device)
+
+output_projections(P, device)
 
 
 
