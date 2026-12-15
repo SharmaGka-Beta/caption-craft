@@ -78,6 +78,7 @@ The versions and packages may differ based on devices. Hence a requirements.txt 
 python main.py
 ```
 
+The training was done on a Kaggle GPU due to a lack of compute but the architecture was the same.
 
 ## Future Improvements
 
