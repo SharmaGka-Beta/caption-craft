@@ -7,3 +7,4 @@ vocab = 10000
 epochs = 20
 learning_rate = 3e-4
 batch_size = 64
+patience = 4

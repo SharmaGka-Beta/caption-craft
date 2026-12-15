@@ -2,10 +2,10 @@ from dataset import load_set
 from datasets import concatenate_datasets
 from embeddings import make_tokenizer, make_position_table, build_embeddings
 from preprocessing import make_image_transformer, collate, max_positions
-from transformer import build_decoder_layer, causal_mask, output_projections, decoder_forward
+from transformer import build_decoder_layer, output_projections
 from resnet import build_resnet
 from train import run_epoch
-from constants import epochs, learning_rate, batch_size
+from constants import epochs, learning_rate, batch_size, patience
 from functools import partial
 from torch.utils.data import DataLoader
 import torch
@@ -62,6 +62,7 @@ def fmt_time(seconds):
     return f"{h}h {m}m {s}s"
 
 training_start = time.perf_counter()
+no_improvement = 0
 
 for i in range(epochs):
 
@@ -90,3 +91,11 @@ for i in range(epochs):
             "tokenizer_vocab_size": caption_tokenizer.get_piece_size(),
             "max_positions": max_pos
         }, checkpoint_path)
+
+    else:
+        no_improvement += 1
+
+    if(no_improvement >= patience):
+        print("Early Stopping")
+        break
+    
