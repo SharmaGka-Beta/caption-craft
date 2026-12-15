@@ -70,9 +70,7 @@ cd ImageCaptioner
 
 ### 2. Install dependencies
 
-```bash
-pip install requirements.txt
-```
+The versions and packages may differ based on devices. Hence a requirements.txt file is not given. The packages mainly include the major machine learning and deep learning libraries including but not limited to pytorch, numpy, random, datasets etc.
 
 ### 3. Train the model
 
