@@ -29,7 +29,7 @@ Each image has multiple human-written reference captions.
 | Test Loss | 2.7871 | 2.7645 |
 | Token Accuracy | 45.02% | 45.42% |
 | Best Validation Loss | 2.7842 | 2.7711 |
-| BLEU-4 Score | 13.02 | 12.81 |
+| BLEU-4 Score | 14.85 | 15.23 |
 
 *Results from the current baseline model.*
 
