@@ -24,11 +24,12 @@ Each image has multiple human-written reference captions.
 
 ## Current Results
 
-| Metric | Result |
-|---|---:|
-| Test Loss | 2.7871 |
-| Token Accuracy | 45.02% |
-| Best Validation Loss | 2.7842 |
+| Metric | Result v1 | Result with Dropout |
+|---|---|---:|
+| Test Loss | 2.7871 | 2.7645 |
+| Token Accuracy | 45.02% | 45.42% |
+| Best Validation Loss | 2.7842 | 2.7711 |
+| BLEU-4 Score | 13.02 | 12.81 |
 
 *Results from the current baseline model.*
 
@@ -83,6 +84,8 @@ The training was done on a Kaggle GPU due to a lack of compute but the architect
 ## Observations
 
 1. Without any regularization and dropout techniques, the model's validation loss reduced upto epoch 6. After this it started increasing steadily while the training loss kept reducing indicating overfitting.
+
+2. After adding dropout and early stopping with a patience of 4, the best model was found at epoch 7. The dropout model improved the test loss but the BLEU-4 score took a slight dip.
 
 ## Future Improvements
 
