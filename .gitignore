@@ -3,3 +3,4 @@
 /tokenizers
 /checkpoints
 captions.py
+test.py
